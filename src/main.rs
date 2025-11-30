@@ -5,7 +5,7 @@ use std::ffi::OsStr;
 use std::path::Path;
 
 const FILTER_STRING: &str = "2025-10";
-const DEST_PATH: &str = "/tmp";
+const DEST_PATH: &str = "/tmp/";
 
 fn get_extension_from_filename(filename: &str) -> Option<&str> {
     Path::new(filename).extension().and_then(OsStr::to_str)
@@ -23,7 +23,7 @@ fn main() -> libmtp::Result<()> {
                 //println!("Found: {}", object.name());
                 if object.is_file() {
                     let result = get_extension_from_filename(object.name());
-                    if result == Some("fit") {
+                    if result == Some("fit") || result == Some("FIT") {
                         if object.name().contains(FILTER_STRING) {
                             if let Object::File(file) = object {
                                 println!(
@@ -32,7 +32,7 @@ fn main() -> libmtp::Result<()> {
                                     file.size(),
                                     file.kind(),
                                 );
-                                let path = format!("DESTPATH/{}", file.name());
+                                let path = format!("{}{}", DEST_PATH, file.name());
                                 file.copy_to_host(&path)?;
                                 println!("Copied {:?} to {:?}", file.name(), &path);
                             }
