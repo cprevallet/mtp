@@ -16,8 +16,10 @@ fn main() -> libmtp::Result<()> {
             for object in storage.iter_recursive() {
                 let result = get_extension_from_filename(object.name());
                 if result == Some("fit") {
-                    println!("Found: {}", object.name());
-                    println!("Found: {:?}", object.parent());
+                    //println!("Found: {}", object.name());
+                    if object.is_file() {
+                        println!("Found: {:?}", object);
+                    }
                 }
             }
         }
