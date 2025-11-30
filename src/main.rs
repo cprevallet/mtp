@@ -5,7 +5,7 @@ use std::ffi::OsStr;
 use std::path::Path;
 
 const FILTER_STRING: &str = "2025-10";
-const DEST_PATH: &str = "/tmp/";
+const DEST_PATH: &str = "/tmp/GARMIN/";
 
 fn get_extension_from_filename(filename: &str) -> Option<&str> {
     Path::new(filename).extension().and_then(OsStr::to_str)
