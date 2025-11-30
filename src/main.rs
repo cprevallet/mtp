@@ -5,6 +5,7 @@ use std::ffi::OsStr;
 use std::path::Path;
 
 const FILTER_STRING: &str = "2025-10";
+const DEST_PATH: &str = "/tmp";
 
 fn get_extension_from_filename(filename: &str) -> Option<&str> {
     Path::new(filename).extension().and_then(OsStr::to_str)
@@ -31,6 +32,9 @@ fn main() -> libmtp::Result<()> {
                                     file.size(),
                                     file.kind(),
                                 );
+                                let path = format!("DESTPATH/{}", file.name());
+                                file.copy_to_host(&path)?;
+                                println!("Copied {:?} to {:?}", file.name(), &path);
                             }
                         }
                     }
