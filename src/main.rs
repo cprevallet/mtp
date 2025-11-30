@@ -1,9 +1,10 @@
+use libmtp::Object;
 use libmtp::RawDevice;
 use libmtp::search_raw_devices;
 use std::ffi::OsStr;
 use std::path::Path;
 
-const search_string: &str = "2025";
+const FILTER_STRING: &str = "2025-10";
 
 fn get_extension_from_filename(filename: &str) -> Option<&str> {
     Path::new(filename).extension().and_then(OsStr::to_str)
@@ -22,8 +23,15 @@ fn main() -> libmtp::Result<()> {
                 if object.is_file() {
                     let result = get_extension_from_filename(object.name());
                     if result == Some("fit") {
-                        if object.name().contains(search_string) {
-                            println!("Found: {:?}", object);
+                        if object.name().contains(FILTER_STRING) {
+                            if let Object::File(file) = object {
+                                println!(
+                                    "Found: filename:{:?} size(bytes):{:?} kind:{:?} ",
+                                    file.name(),
+                                    file.size(),
+                                    file.kind(),
+                                );
+                            }
                         }
                     }
                 }
